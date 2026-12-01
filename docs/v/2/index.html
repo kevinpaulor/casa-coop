@@ -1321,7 +1321,8 @@ function openSettings(){
 const APP_VERSION=2, ROOT=new URL('../../',location.href).href;window.CC_ROOT=ROOT;
 /* Atualizações: versões novas entram primeiro como TESTE (só o administrador vê o atalho) e vão para todos quando ele aprova na central. */
 async function betaBanner(){try{const r=await fetch(ROOT+'versions.json?t='+Date.now(),{cache:'no-store'});const v=await r.json();
- if(v.beta===APP_VERSION){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:50;background:#4dff88;color:#000;text-align:center;padding:6px;font:13px monospace';
+ let st=0;try{const r2=await fetch('https://firestore.googleapis.com/v1/projects/casa-co-op/databases/(default)/documents/release/current?key=AIzaSyCbh0w46HwqkXSZlyHpfZAV6Yei4c5DyKE',{cache:'no-store'});if(r2.ok){const d2=await r2.json();st=+(d2.fields&&d2.fields.stable&&d2.fields.stable.integerValue)||0}}catch(e){}
+ if(v.beta===APP_VERSION&&st<APP_VERSION){const d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:50;background:#4dff88;color:#000;text-align:center;padding:6px;font:13px monospace';
   d.innerHTML='🧪 VERSÃO DE TESTE v'+APP_VERSION+' — só você está vendo. Aprove na <a href="'+ROOT+'admin.html">central</a> ou <a href="'+ROOT+'">volte para a versão de todos</a>.';document.body.appendChild(d)}}catch(e){}}
 betaBanner();
 async function checkBeta(){try{const r=await fetch(ROOT+'versions.json?t='+Date.now(),{cache:'no-store'});const v=await r.json();
